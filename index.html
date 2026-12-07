@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>甘肃/兰州政企商机与政策情报日历｜民生银行兰州分行战略客户部</title>
+  <title>甘肃政企商机与核心管户情报日历｜民生银行兰州分行战略客户部</title>
   <style>
     :root {
       --brand-navy: #26463b;
       --brand-blue: #2f6b55;
       --brand-teal: #3b7d63;
+      --brand-amber: #8c5828;
+      --brand-amber-bg: #faf3e6;
       --brand-light: #eef5f0;
       --bg-page: #f4f0e6;
       --bg-card: #fcfaf4;
@@ -84,15 +86,15 @@
 
     .header-subtitle {
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.78);
-      margin-top: 4px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 5px;
     }
 
     .header-stats {
       display: flex;
-      gap: 20px;
-      background: rgba(255, 255, 255, 0.1);
-      padding: 10px 20px;
+      gap: 18px;
+      background: rgba(255, 255, 255, 0.11);
+      padding: 10px 18px;
       border-radius: var(--radius-md);
       backdrop-filter: blur(6px);
     }
@@ -102,14 +104,15 @@
     }
 
     .stat-value {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
       color: #ffffff;
     }
 
     .stat-label {
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(255, 255, 255, 0.78);
+      white-space: nowrap;
     }
 
     /* 检索过滤栏 */
@@ -128,15 +131,15 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       box-shadow: var(--shadow-sm);
     }
 
     .search-box {
       position: relative;
       flex: 1;
-      min-width: 260px;
-      max-width: 460px;
+      min-width: 250px;
+      max-width: 440px;
     }
 
     .search-box input {
@@ -173,7 +176,7 @@
       top: 50%;
       transform: translateY(-50%);
       border: none;
-      background: #e2e8f0;
+      background: #e2dccb;
       color: #475569;
       width: 20px;
       height: 20px;
@@ -183,10 +186,6 @@
       display: none;
       align-items: center;
       justify-content: center;
-    }
-
-    .clear-btn:hover {
-      background: #cbd5e1;
     }
 
     .filter-pills {
@@ -199,12 +198,13 @@
       border: 1px solid var(--border-color);
       background: #f6f2e8;
       color: var(--text-secondary);
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.15s;
+      white-space: nowrap;
     }
 
     .pill:hover {
@@ -219,6 +219,12 @@
       color: #ffffff;
     }
 
+    .pill.account-pill.active {
+      background: var(--brand-amber);
+      border-color: var(--brand-amber);
+      color: #ffffff;
+    }
+
     /* 主体双栏网格 */
     .main-container {
       max-width: 1320px;
@@ -228,59 +234,6 @@
       grid-template-columns: 365px minmax(0, 1fr);
       gap: 22px;
       align-items: start;
-    }
-
-    @media (max-width: 960px) {
-      .main-container {
-        grid-template-columns: minmax(0, 1fr);
-        padding: 0 12px;
-        margin-top: 12px;
-        gap: 14px;
-      }
-      .toolbar-wrap {
-        padding: 0 12px;
-        margin-top: 12px;
-      }
-      .toolbar {
-        padding: 12px 14px;
-      }
-      .search-box {
-        min-width: 0;
-        max-width: none;
-        width: 100%;
-        flex: 1 1 100%;
-      }
-      .header {
-        padding: 18px 16px;
-      }
-      .header-title-group h1 {
-        font-size: 19px;
-      }
-      .header-stats {
-        width: 100%;
-        justify-content: space-around;
-        padding: 10px 12px;
-      }
-      .calendar-panel {
-        position: static !important;
-        padding: 16px 14px;
-      }
-      .content-header {
-        padding: 14px 16px;
-      }
-      .content-date-title {
-        font-size: 16px;
-      }
-      .btn-copy-all {
-        width: 100%;
-        justify-content: center;
-      }
-      .intel-card {
-        padding: 16px 15px;
-      }
-      .card-title {
-        font-size: 16px;
-      }
     }
 
     /* 左侧日历面板 */
@@ -370,7 +323,7 @@
       font-weight: 600;
       color: var(--text-muted);
       padding-bottom: 8px;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #ece6d6;
       margin-bottom: 6px;
     }
 
@@ -392,7 +345,7 @@
       position: relative;
       transition: all 0.14s;
       user-select: none;
-      padding: 4px 2px;
+      padding: 4px 1px;
     }
 
     .cal-day.empty {
@@ -426,15 +379,34 @@
       color: #235842;
     }
 
+    .day-badges {
+      display: flex;
+      gap: 2px;
+      margin-top: 2px;
+      align-items: center;
+      justify-content: center;
+    }
+
     .day-count {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 600;
       color: #235842;
       background: #d5eadb;
-      padding: 0 5px;
+      padding: 0 4px;
       border-radius: 999px;
-      margin-top: 2px;
       line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .day-count-acc {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #8c5828;
+      background: #f5e4ca;
+      padding: 0 4px;
+      border-radius: 999px;
+      line-height: 1.4;
+      white-space: nowrap;
     }
 
     .cal-day.is-today {
@@ -451,14 +423,36 @@
     }
 
     .cal-day.selected .day-count {
-      background: #10b981;
+      background: #3b8c6e;
       color: #ffffff;
+    }
+
+    .cal-day.selected .day-count-acc {
+      background: #c27d38;
+      color: #ffffff;
+    }
+
+    .cal-legend {
+      display: flex;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      justify-content: center;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
     }
 
     /* 当月归档日期速览 */
     .month-archive {
-      margin-top: 16px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--border-color);
     }
 
@@ -501,23 +495,23 @@
       color: #ffffff;
     }
 
-    /* 右侧情报卡片列表 */
+    /* 右侧情报区 */
     .content-panel {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
     .content-header {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 16px 22px;
+      padding: 15px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -527,7 +521,8 @@
       color: var(--brand-navy);
       display: flex;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .count-pill {
@@ -537,29 +532,84 @@
       color: #235842;
       padding: 3px 10px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
-    .btn-copy-all {
+    /* 板块分隔标题条 */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+    }
+
+    .section-banner.market-banner {
+      background: linear-gradient(to right, #e8f3ec, #f7f4eb);
+      border-left: 5px solid var(--brand-blue);
+    }
+
+    .section-banner.account-banner {
+      background: linear-gradient(to right, #f8eedb, #f9f5ec);
+      border-left: 5px solid var(--brand-amber);
+      margin-top: 6px;
+    }
+
+    .section-banner-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .btn-copy-sec {
       background: var(--brand-blue);
       color: #fbf9f3;
       border: none;
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: background 0.15s;
+      white-space: nowrap;
     }
 
-    .btn-copy-all:hover {
+    .btn-copy-sec:hover {
       background: #245442;
     }
 
-    .btn-copy-all.copied {
-      background: var(--brand-teal);
+    .btn-copy-sec.amber-btn {
+      background: var(--brand-amber);
+    }
+
+    .btn-copy-sec.amber-btn:hover {
+      background: #73461d;
+    }
+
+    .btn-copy-sec.copied {
+      background: #15803d !important;
     }
 
     /* 单张情报卡片 */
@@ -567,9 +617,14 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 22px 24px;
+      padding: 20px 22px;
       box-shadow: var(--shadow-sm);
-      transition: box-shadow 0.2s, transform 0.15s;
+      transition: box-shadow 0.2s;
+    }
+
+    .intel-card.account-card {
+      border-color: #e4d5bc;
+      background: #fdfbf6;
     }
 
     .intel-card:hover {
@@ -582,27 +637,42 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .card-badges {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
     .idx-badge {
-      width: 24px;
-      height: 24px;
+      width: 23px;
+      height: 23px;
       border-radius: 6px;
       background: var(--brand-navy);
       color: #ffffff;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .idx-badge.amber-idx {
+      background: var(--brand-amber);
+    }
+
+    .group-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
     }
 
     .cat-badge {
@@ -613,14 +683,14 @@
     }
 
     .cat-项目投资 {
-      background: #eff6ff;
-      color: #1d4ed8;
+      background: #eef6ff;
+      color: #1e40af;
       border: 1px solid #bfdbfe;
     }
 
     .cat-新设主体 {
       background: #f5f3ff;
-      color: #6d28d9;
+      color: #5b21b6;
       border: 1px solid #ddd6fe;
     }
 
@@ -632,8 +702,14 @@
 
     .cat-重磅政策 {
       background: #ecfdf5;
-      color: #047857;
+      color: #065f46;
       border: 1px solid #a7f3d0;
+    }
+
+    .cat-account-tag {
+      background: #f7efe2;
+      color: #7c4a1e;
+      border: 1px solid #e6d2b5;
     }
 
     .region-badge {
@@ -655,7 +731,7 @@
       border: 1px solid var(--border-color);
       background: #f6f2e8;
       color: var(--text-secondary);
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 6px;
       font-size: 12px;
       font-weight: 500;
@@ -676,10 +752,10 @@
     }
 
     .card-title {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--text-main);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       line-height: 1.45;
     }
 
@@ -696,8 +772,8 @@
     .card-summary {
       font-size: 14.5px;
       color: #3a3f3b;
-      line-height: 1.78;
-      margin-bottom: 14px;
+      line-height: 1.76;
+      margin-bottom: 13px;
     }
 
     .card-source-bar {
@@ -706,7 +782,7 @@
       border-radius: 8px;
       padding: 10px 14px;
       font-size: 13px;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
@@ -736,43 +812,108 @@
       background: linear-gradient(to right, #ecf4ee, #f8f5ec);
       border-left: 4px solid #3b7d63;
       border-radius: 0 8px 8px 0;
-      padding: 12px 16px;
+      padding: 11px 15px;
       font-size: 13.5px;
       color: #2b4238;
-      line-height: 1.68;
+      line-height: 1.66;
+    }
+
+    .card-advice.amber-advice {
+      background: linear-gradient(to right, #faf1e2, #fcf9f2);
+      border-left-color: var(--brand-amber);
+      color: #4a341e;
     }
 
     .advice-title {
       font-weight: 700;
-      color: var(--brand-navy);
       margin-right: 4px;
     }
 
     .empty-state {
       background: var(--bg-card);
-      border: 1px dashed #cbd5e1;
+      border: 1px dashed #d5ccb8;
       border-radius: var(--radius-lg);
-      padding: 56px 24px;
+      padding: 28px 20px;
       text-align: center;
       color: var(--text-secondary);
     }
 
     .empty-state h3 {
-      font-size: 16px;
+      font-size: 15px;
       color: var(--text-main);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .empty-state p {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-muted);
     }
 
     mark {
-      background-color: #fef08a;
+      background-color: #fde68a;
       color: #1e293b;
       padding: 0 2px;
       border-radius: 2px;
+    }
+
+    @media (max-width: 960px) {
+      .main-container {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 12px;
+        margin-top: 12px;
+        gap: 14px;
+      }
+      .toolbar-wrap {
+        padding: 0 12px;
+        margin-top: 12px;
+      }
+      .toolbar {
+        padding: 12px 14px;
+      }
+      .search-box {
+        min-width: 0;
+        max-width: none;
+        width: 100%;
+        flex: 1 1 100%;
+      }
+      .header {
+        padding: 18px 15px;
+      }
+      .header-title-group h1 {
+        font-size: 19px;
+      }
+      .header-stats {
+        width: 100%;
+        justify-content: space-around;
+        padding: 10px 8px;
+        gap: 8px;
+      }
+      .stat-value {
+        font-size: 16px;
+      }
+      .calendar-panel {
+        position: static !important;
+        padding: 16px 12px;
+      }
+      .content-header {
+        padding: 13px 15px;
+      }
+      .content-date-title {
+        font-size: 16px;
+      }
+      .section-banner {
+        padding: 12px 14px;
+      }
+      .btn-copy-sec {
+        width: 100%;
+        justify-content: center;
+      }
+      .intel-card {
+        padding: 16px 14px;
+      }
+      .card-title {
+        font-size: 15.5px;
+      }
     }
   </style>
 </head>
@@ -781,23 +922,27 @@
     <div class="header-inner">
       <div class="header-title-group">
         <h1>
-          甘肃/兰州政企商机与政策情报日历
+          甘肃政企商机与核心管户情报日历
           <span class="header-badge">每日 17:00 更新</span>
         </h1>
-        <div class="header-subtitle" id="meta-subtitle">中国民生银行兰州分行 · 战略客户部｜聚焦央国企及上市公司在甘设企、重大项目投资与产业政策</div>
+        <div class="header-subtitle">中国民生银行兰州分行 · 战略客户部｜辖内政企商机赋能 + 酒钢集团 / 甘肃财金集团全系跟踪</div>
       </div>
       <div class="header-stats">
         <div class="stat-item">
           <div class="stat-value" id="stat-days">0</div>
-          <div class="stat-label">已归档天数</div>
+          <div class="stat-label">归档天数</div>
         </div>
         <div class="stat-item">
-          <div class="stat-value" id="stat-items">0</div>
-          <div class="stat-label">累计精选线索</div>
+          <div class="stat-value" id="stat-market">0</div>
+          <div class="stat-label">政企商机</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-account">0</div>
+          <div class="stat-label">管户动态</div>
         </div>
         <div class="stat-item">
           <div class="stat-value" id="stat-latest">--</div>
-          <div class="stat-label">最近更新日期</div>
+          <div class="stat-label">最近更新</div>
         </div>
       </div>
     </div>
@@ -807,15 +952,15 @@
     <div class="toolbar">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="text" id="search-input" placeholder="跨日期搜索关键词（如：兰州新区、子公司、储能、华润、酒钢...）" />
+        <input type="text" id="search-input" placeholder="跨日期搜索（如：兰州新区、酒钢、东兴铝业、西部重工、财金、华龙...）" />
         <button class="clear-btn" id="clear-search" title="清空搜索">✕</button>
       </div>
-      <div class="filter-pills" id="category-pills">
-        <button class="pill active" data-cat="ALL">全部类别</button>
-        <button class="pill" data-cat="新设主体">新设主体</button>
-        <button class="pill" data-cat="项目投资">项目投资</button>
-        <button class="pill" data-cat="央企并购">央企并购</button>
-        <button class="pill" data-cat="重磅政策">重磅政策</button>
+      <div class="filter-pills" id="filter-pills">
+        <button class="pill active" data-filter="ALL">全部视图</button>
+        <button class="pill" data-filter="SEC_MARKET">📤 政企商机（推机构）</button>
+        <button class="pill account-pill" data-filter="GRP_酒钢集团">🏢 酒钢集团全系</button>
+        <button class="pill account-pill" data-filter="GRP_甘肃财金集团">🏦 甘肃财金全系</button>
+        <button class="pill" data-filter="CAT_重磅政策">📜 重磅政策</button>
       </div>
     </div>
   </div>
@@ -841,6 +986,10 @@
         <div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div>
       </div>
       <div class="cal-grid" id="cal-grid"></div>
+      <div class="cal-legend">
+        <span><i class="legend-dot" style="background:#3b7d63;"></i>绿色角标：政企商机</span>
+        <span><i class="legend-dot" style="background:#b46b27;"></i>琥珀角标：管户动态</span>
+      </div>
 
       <div class="month-archive">
         <div class="month-archive-title">
@@ -851,48 +1000,59 @@
       </div>
     </aside>
 
-    <!-- 右侧详情卡片区 -->
+    <!-- 右侧双板块详情区 -->
     <section class="content-panel">
       <div class="content-header">
         <div class="content-date-title">
           <span id="view-title">加载中...</span>
           <span class="count-pill" id="view-count">0 条</span>
         </div>
-        <button class="btn-copy-all" id="btn-copy-all">📋 一键复制当前列表（发经营机构）</button>
       </div>
 
-      <div id="cards-container"></div>
+      <div id="sections-container"></div>
     </section>
   </main>
 
   <script>
     /* __RADAR_DATA_START__ */
-    const RADAR_DB = {"meta": {"title": "甘肃/兰州政企商机与政策情报日历", "department": "中国民生银行兰州分行 · 战略客户部", "updated_at": "2026-12-07 14:09"}, "items": [{"id": "2026-12-07-01", "date": "2026-12-07", "category": "项目投资", "tag": "重大产业项目投产扩建", "region": "兰州新区", "title": "国科能源（兰州新区）30GWh 新能源电池项目（一期）量产下线，后续新建两条 PACK 产线", "summary": "12月6日上午，国科能源（兰州新区）有限公司新能源电池项目（一期）首批 588Ah 大容量及 100Ah 级储能电芯正式量产下线。该项目为兰州新区强链补链重点项目，按“三步走”分三期建设，整体规划产能达 30GWh（磷酸铁锂+钠离子/固态电池路线），后续还将新建两条 PACK 产线。项目依托兰州新区 5 公里半径内正极、负极、铜箔配套（新区锂电产业全年产值预计突破 240 亿元），在西北率先形成“正极—负极—集流体—电芯制造”完整闭环。", "source": "新华网甘肃频道 / 甘肃日报", "pub_date": "2026-12-07", "url": "http://www.gs.xinhuanet.com/20261207/cbfd9220596547808ea2b7497f1585d3/c.html", "advice": "项目刚由基建转入一期量产爬坡，且明确将新建两条 PACK 产线及推进后续分期建设，正处于营运流动资金贷款、新建产线设备融资需求释放期；同时其在园区内就近采购正负极、铜箔原材料，非常适合辖内机构围绕核心企业切入供应链金融（信融e/应收e）及银承结算。"}, {"id": "2026-12-07-02", "date": "2026-12-07", "category": "重磅政策", "tag": "省级重磅产业政策", "region": "全省及兰州", "title": "省政府办公厅印发《甘肃省大力推动新能源赋能重点产业行业发展实施方案》，“十五五”电网投资年均增 13.4%", "summary": "甘肃省政府办公厅近日正式印发实施方案（甘政办发〔2026〕85号），从 11 个方面部署绿电赋能产业升级：明确推动石油化工、有色冶金、钢铁、电解铝、装备制造等传统产业布局绿电就近消纳与电气化改造，加快省属国有企业绿色转型；提出“十五五”期间全省电网投资年均增长 13.4%（750千伏变电站增至 28 座以上、330千伏增至 100 座以上），到 2030 年全省新型储能装机达 2000 万千瓦、电力总外送能力达 8000 万千瓦。", "source": "中国甘肃网 / 甘肃日报", "pub_date": "2026-12-06", "url": "https://gansu.gscn.com.cn/system/2026/12/06/013592158.shtml", "advice": "政策直接点名省属国企绿色转型及石化、钢铁、有色电解铝电气化改造，既可联动战略客户部管户（如酒钢集团、东兴铝业自备绿电消纳与降碳技改），也可指导经营机构围绕省内电网配套工程、独立/共享储能电站投资主体，精准对接绿色信贷、转型金融及大规模设备更新贷款。"}, {"id": "2026-12-07-03", "date": "2026-12-07", "category": "央企并购", "tag": "央企并购整合", "region": "甘肃酒泉", "title": "央企华润电力启动并购酒泉 4.8GW 高效异质结光伏项目股权（总投资约 50 亿元）", "summary": "华润守正采购交易平台近日发布《华润电力并购广东欧昊酒泉异质结项目股权涉及的资产评估询比采购结果公告》（北京天健兴业资产评估中标）。标的为甘肃省重大招商引资项目——酒泉经开区广东欧昊 4.8GW 高效异质结电池及组件生产基地（总投资约 50 亿元，分两期建设，一期 1.2GW 已投产并通过节能验收），标志着能源央企华润电力正推进对该省列重大新能源装备项目的股权收购整合。", "source": "世纪新能源网 / 华润守正采购平台披露", "pub_date": "2026-12-02", "url": "https://www.ne21.com/news/show-235786.html", "advice": "前期民企投建的 50 亿级新能源制造基地由头部央企（华润电力）实施并购接盘，项目股东背景与主体信用将显著跃升。建议密切跟踪股权评估与交割进展，提前布局央企入主后的并购贷款、存量项目融资置换、二期续建固定资产贷款及项目公司结算账户切入。"}]};
+    const RADAR_DB = {"meta": {"title": "甘肃政企商机与核心管户情报日历", "department": "中国民生银行兰州分行 · 战略客户部", "updated_at": "2026-12-07 14:32"}, "items": [{"id": "2026-12-07-01", "date": "2026-12-07", "section": "market", "category": "项目投资", "tag": "重大产业项目投产扩建", "region": "兰州新区", "title": "国科能源（兰州新区）30GWh 新能源电池项目（一期）量产下线，后续新建两条 PACK 产线", "summary": "12月6日上午，国科能源（兰州新区）有限公司新能源电池项目（一期）首批 588Ah 大容量及 100Ah 级储能电芯正式量产下线。该项目为兰州新区强链补链重点项目，按“三步走”分三期建设，整体规划产能达 30GWh（磷酸铁锂+钠离子/固态电池路线），后续还将新建两条 PACK 产线。项目依托兰州新区 5 公里半径内正极、负极、铜箔配套（新区锂电产业全年产值预计突破 240 亿元），在西北率先形成“正极—负极—集流体—电芯制造”完整闭环。", "source": "新华网甘肃频道 / 甘肃日报", "pub_date": "2026-12-07", "url": "http://www.gs.xinhuanet.com/20261207/cbfd9220596547808ea2b7497f1585d3/c.html", "advice": "项目刚由基建转入一期量产爬坡，且明确将新建两条 PACK 产线及推进后续分期建设，正处于营运流动资金贷款、新建产线设备融资需求释放期；同时其在园区内就近采购正负极、铜箔原材料，非常适合辖内机构围绕核心企业切入供应链金融（信融e/应收e）及银承结算。"}, {"id": "2026-12-07-02", "date": "2026-12-07", "section": "market", "category": "重磅政策", "tag": "省级重磅产业政策", "region": "全省及兰州", "title": "省政府办公厅印发《甘肃省大力推动新能源赋能重点产业行业发展实施方案》，“十五五”电网投资年均增 13.4%", "summary": "甘肃省政府办公厅近日正式印发实施方案（甘政办发〔2026〕85号），从 11 个方面部署绿电赋能产业升级：明确推动石油化工、有色冶金、钢铁、电解铝、装备制造等传统产业布局绿电就近消纳与电气化改造，加快省属国有企业绿色转型；提出“十五五”期间全省电网投资年均增长 13.4%（750千伏变电站增至 28 座以上、330千伏增至 100 座以上），到 2030 年全省新型储能装机达 2000 万千瓦、电力总外送能力达 8000 万千瓦。", "source": "中国甘肃网 / 甘肃日报", "pub_date": "2026-12-06", "url": "https://gansu.gscn.com.cn/system/2026/12/06/013592158.shtml", "advice": "政策直接点名省属国企绿色转型及石化、钢铁、有色电解铝电气化改造，既可联动战略客户部管户（如酒钢集团、东兴铝业自备绿电消纳与降碳技改），也可指导经营机构围绕省内电网配套工程、独立/共享储能电站投资主体，精准对接绿色信贷、转型金融及大规模设备更新贷款。"}, {"id": "2026-12-07-03", "date": "2026-12-07", "section": "market", "category": "央企并购", "tag": "央企并购整合", "region": "甘肃酒泉", "title": "央企华润电力启动并购酒泉 4.8GW 高效异质结光伏项目股权（总投资约 50 亿元）", "summary": "华润守正采购交易平台近日发布《华润电力并购广东欧昊酒泉异质结项目股权涉及的资产评估询比采购结果公告》（北京天健兴业资产评估中标）。标的为甘肃省重大招商引资项目——酒泉经开区广东欧昊 4.8GW 高效异质结电池及组件生产基地（总投资约 50 亿元，分两期建设，一期 1.2GW 已投产并通过节能验收），标志着能源央企华润电力正推进对该省列重大新能源装备项目的股权收购整合。", "source": "世纪新能源网 / 华润守正采购平台披露", "pub_date": "2026-12-02", "url": "https://www.ne21.com/news/show-235786.html", "advice": "前期民企投建的 50 亿级新能源制造基地由头部央企（华润电力）实施并购接盘，项目股东背景与主体信用将显著跃升。建议密切跟踪股权评估与交割进展，提前布局央企入主后的并购贷款、存量项目融资置换、二期续建固定资产贷款及项目公司结算账户切入。"}, {"id": "2026-12-07-A01", "date": "2026-12-07", "section": "account", "account_group": "酒钢集团", "category": "酒钢集团", "tag": "关联资产重组（12.96亿）", "region": "酒钢宏兴 / 集团本级 / 东兴铝业", "title": "酒钢宏兴股东会高票通过 12.96 亿元资产转让议案，向酒钢集团及东兴铝业等关联方剥离辅助资产", "summary": "12月4日，酒钢宏兴（600307）2026年第二次临时股东会在控股股东酒钢集团回避表决下，以 86.45% 赞成率审议通过《关于转让资产暨关联交易的议案》。公司将账面净值 8.07 亿元、评估值 12.16 亿元的物业服务、运输、检验检测及部分土地电网等辅助类资产，以含税总作价 12.96 亿元非公开协议转让给酒钢集团及东兴铝业等五家关联方。交易预计增加酒钢宏兴归母净利润约 3.52 亿元，回笼资金集中投向钢铁主业及补充营运资金；此外公司定于12月16日召开第三次临时股东会审议日常关联交易额度调整。", "source": "中国证券报·中证网 / 上市公司公告", "pub_date": "2026-12-04", "url": "https://www.cs.com.cn/ssgs/01/2026/12/04/detail_2026120410056759.html", "advice": "管户跟踪要点：① 直接利好酒钢宏兴2026年末损益修复（预计增厚归母净利3.52亿元），可在后续减亏调研及贷后报告中重点引用；② 集团本级及东兴铝业等5家关联方合计支付12.96亿元交易对价，需关注集团内部资金划付节奏及我行结算账户资金归集机会。"}, {"id": "2026-12-07-A02", "date": "2026-12-07", "section": "account", "account_group": "酒钢集团", "category": "酒钢集团", "tag": "一级子公司业务突破", "region": "西部重工（天成公司）", "title": "西部重工天成公司通过国内头部风电主机厂准入初审，叶根法兰新产线切入高端叶片配套链", "summary": "12月4日酒钢集团官网披露，一级子公司西部重工旗下天成公司今年4月建成投产的叶根法兰专用产线，经过半年技术攻坚与专家组现场实地审核，顺利通过国内某头部风电主机厂准入初审并同步签订涂层试板技术协议，正式拿到风电叶片核心连接部件市场“入场券”，补齐了在叶片端高门槛锻件配套领域的产能短板。", "source": "酒泉钢铁集团官网", "pub_date": "2026-12-04", "url": "https://www.jiugang.com/news/article/3509", "advice": "管户跟踪要点：西部重工系与我行有直接信贷业务往来的核心子公司。其高端风电法兰新产线打入头部风电主机厂合格供应商体系后，伴随2027年配套订单放量，原材料采购与应收账款账期需求将同步上升，可跟进流动资金授信、银承及下游主机厂应收账款融资对接。"}, {"id": "2026-12-07-A03", "date": "2026-12-07", "section": "account", "account_group": "甘肃财金集团", "category": "甘肃财金集团", "tag": "重大高层人事变动", "region": "甘肃财金集团（原甘肃金控）本级", "title": "省政府正式决定免去赵鹏甘肃金融控股集团（甘肃财金集团）董事长职务", "summary": "12月1日甘肃省政府发布人事任免通知，决定免去赵鹏的甘肃金融控股集团有限公司（甘肃财金投资集团有限公司）董事长职务，按企业人员免职有关章程规定程序办理。此前于2026年11月26日，据甘肃省纪委监委通报，赵鹏因涉嫌严重违纪违法正接受纪律审查和监察调查。", "source": "新浪财经 / 省纪委监委及省政府通报", "pub_date": "2026-11-26 / 12-01", "url": "https://finance.sina.com.cn/jjxw/2026-11-26/doc-inkaaiff3665378.shtml", "advice": "管户跟踪要点：属于集团本级法定代表人及核心高管重大变动事项。需密切关注省政府及省财政厅后续新任董事长人选任命、工商及账户预留印鉴变更安排，在存量授信贷后管理及2027年授信申报材料中按规做好高管变动事项说明（省级金融平台基本面与政府信用支持保持稳固）。"}, {"id": "2026-12-07-A04", "date": "2026-12-07", "section": "account", "account_group": "甘肃财金集团", "category": "甘肃财金集团", "tag": "下属基金备案与央地合作", "region": "甘肃金控基金公司", "title": "甘肃财金旗下 50 亿元“庆阳陇兴数字产业基金”完成中基协备案，正与招商资本对接新设子基金", "summary": "甘肃财金投资集团官网披露，由下属甘肃金控基金公司担任管理人的“庆阳市陇兴数字产业发展股权投资基金（有限合伙）”已完成中国证券投资基金业协会私募基金备案（总规模 50 亿元），正式进入实质性投资运作阶段，重点投向庆阳算力枢纽、低空经济与储能产业。同时，金控基金正与央企招商资本深化对接拟合作新设子基金，近期集团还与五矿资本围绕矿产赋能基金合作开展了专项业务洽谈。", "source": "甘肃财金投资集团官网", "pub_date": "2026-11-30", "url": "https://www.gsjkjt.com/info/1134/8381.htm", "advice": "管户跟踪要点：50亿元母基金虽由建行托管，但文中明确披露“正与招商资本深化对接拟合作设立子基金”，且集团与五矿资本也在推进矿产合作基金——这是我行切入后续新设子基金托管户/募集结算户、以及跟进母基金已储备算力与储能直投项目“投贷联动”的绝佳抓手！"}]};
     /* __RADAR_DATA_END__ */
 
     (function () {
-      const items = Array.isArray(RADAR_DB.items) ? RADAR_DB.items : [];
+      const items = (Array.isArray(RADAR_DB.items) ? RADAR_DB.items : []).map(it => ({
+        ...it,
+        section: it.section || "market"
+      }));
+
       const byDate = {};
+      let totalMarket = 0;
+      let totalAccount = 0;
       items.forEach(item => {
         if (!byDate[item.date]) byDate[item.date] = [];
         byDate[item.date].push(item);
+        if (item.section === "account") totalAccount++;
+        else totalMarket++;
       });
 
       const allDates = Object.keys(byDate).sort();
       const latestDate = allDates.length > 0 ? allDates[allDates.length - 1] : formatDate(new Date());
       const todayStr = formatDate(new Date());
 
-      // 状态
       let selectedDate = byDate[todayStr] ? todayStr : latestDate;
       let viewYear = parseInt(selectedDate.slice(0, 4), 10);
-      let viewMonth = parseInt(selectedDate.slice(5, 7), 10); // 1-12
+      let viewMonth = parseInt(selectedDate.slice(5, 7), 10);
       let searchQuery = "";
-      let selectedCategory = "ALL";
-      let currentRenderedList = [];
+      let activeFilter = "ALL";
+
+      // 供复制事件读取的缓存映射
+      let renderedItemMap = {};
+      let currentMarketList = [];
+      let currentAccountList = [];
 
       // DOM
       const statDaysEl = document.getElementById("stat-days");
-      const statItemsEl = document.getElementById("stat-items");
+      const statMarketEl = document.getElementById("stat-market");
+      const statAccountEl = document.getElementById("stat-account");
       const statLatestEl = document.getElementById("stat-latest");
       const yearSelect = document.getElementById("year-select");
       const monthSelect = document.getElementById("month-select");
@@ -901,14 +1061,13 @@
       const monthCountTip = document.getElementById("month-count-tip");
       const viewTitle = document.getElementById("view-title");
       const viewCount = document.getElementById("view-count");
-      const cardsContainer = document.getElementById("cards-container");
+      const sectionsContainer = document.getElementById("sections-container");
       const searchInput = document.getElementById("search-input");
       const clearSearchBtn = document.getElementById("clear-search");
-      const copyAllBtn = document.getElementById("btn-copy-all");
 
-      // 顶部统计
       statDaysEl.textContent = allDates.length;
-      statItemsEl.textContent = items.length;
+      statMarketEl.textContent = totalMarket;
+      statAccountEl.textContent = totalAccount;
       statLatestEl.textContent = allDates.length > 0 ? latestDate.slice(5) : "--";
 
       function formatDate(d) {
@@ -921,8 +1080,7 @@
       function getWeekdayCN(dateStr) {
         const parts = dateStr.split("-").map(Number);
         const d = new Date(parts[0], parts[1] - 1, parts[2]);
-        const names = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
-        return names[d.getDay()];
+        return ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"][d.getDay()];
       }
 
       function escapeHtml(str) {
@@ -940,15 +1098,21 @@
         return safe.replace(new RegExp(`(${escapedQ})`, "gi"), "<mark>$1</mark>");
       }
 
-      // 初始化年月下拉框
+      function matchesFilter(it) {
+        if (activeFilter === "ALL") return true;
+        if (activeFilter === "SEC_MARKET") return it.section === "market";
+        if (activeFilter === "GRP_酒钢集团") return it.section === "account" && it.account_group === "酒钢集团";
+        if (activeFilter === "GRP_甘肃财金集团") return it.section === "account" && it.account_group === "甘肃财金集团";
+        if (activeFilter === "CAT_重磅政策") return it.category === "重磅政策";
+        return true;
+      }
+
       function initSelectors() {
         const years = new Set([new Date().getFullYear(), 2026, 2027]);
         allDates.forEach(dt => years.add(parseInt(dt.slice(0, 4), 10)));
         const sortedYears = Array.from(years).sort((a, b) => a - b);
 
-        yearSelect.innerHTML = sortedYears
-          .map(y => `<option value="${y}">${y}年</option>`)
-          .join("");
+        yearSelect.innerHTML = sortedYears.map(y => `<option value="${y}">${y}年</option>`).join("");
         monthSelect.innerHTML = Array.from({ length: 12 }, (_, i) => i + 1)
           .map(m => `<option value="${m}">${m}月</option>`)
           .join("");
@@ -957,14 +1121,12 @@
         monthSelect.value = String(viewMonth);
       }
 
-      // 渲染左侧月历
       function renderCalendar() {
         yearSelect.value = String(viewYear);
         monthSelect.value = String(viewMonth);
 
         const firstDay = new Date(viewYear, viewMonth - 1, 1);
         const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
-        // 周一为第一列: JS getDay() 周日=0 -> 转为6, 周一=1 -> 0
         const startOffset = (firstDay.getDay() + 6) % 7;
 
         let html = "";
@@ -978,29 +1140,33 @@
         for (let d = 1; d <= daysInMonth; d++) {
           const dateStr = `${monthPrefix}-${String(d).padStart(2, "0")}`;
           const dayItems = byDate[dateStr] || [];
-          const count = dayItems.length;
-          if (count > 0) monthDates.push({ dateStr, count });
+          const mCount = dayItems.filter(x => x.section !== "account").length;
+          const aCount = dayItems.filter(x => x.section === "account").length;
+          const total = dayItems.length;
+          if (total > 0) monthDates.push({ dateStr, total });
 
-          const classes = ["cal-day"];
-          classes.push(count > 0 ? "has-data" : "no-data");
+          const classes = ["cal-day", total > 0 ? "has-data" : "no-data"];
           if (dateStr === todayStr) classes.push("is-today");
-          if (!searchQuery && selectedCategory === "ALL" && dateStr === selectedDate) {
-            classes.push("selected");
-          } else if (!searchQuery && dateStr === selectedDate) {
-            classes.push("selected");
+          if (!searchQuery && dateStr === selectedDate) classes.push("selected");
+
+          let badgeHtml = "";
+          if (total > 0) {
+            badgeHtml = `<div class="day-badges">` +
+              (mCount > 0 ? `<span class="day-count">${mCount}</span>` : "") +
+              (aCount > 0 ? `<span class="day-count-acc">${aCount}</span>` : "") +
+              `</div>`;
           }
 
           html += `
-            <div class="${classes.join(" ")}" data-date="${dateStr}" title="${dateStr}${count ? `（${count}条情报）` : "（暂无记录）"}">
+            <div class="${classes.join(" ")}" data-date="${dateStr}" title="${dateStr}：商机 ${mCount} 条，管户动态 ${aCount} 条">
               <span class="day-num">${d}</span>
-              ${count > 0 ? `<span class="day-count">${count}条</span>` : ""}
+              ${badgeHtml}
             </div>
           `;
         }
 
         calGrid.innerHTML = html;
 
-        // 当月归档速览标签
         monthCountTip.textContent = monthDates.length > 0 ? `共 ${monthDates.length} 天` : "本月暂无";
         if (monthDates.length === 0) {
           archiveTags.innerHTML = `<span style="font-size:12px;color:#94a3b8;">切换其他月份查看历史记录</span>`;
@@ -1008,103 +1174,162 @@
           archiveTags.innerHTML = monthDates
             .slice()
             .reverse()
-            .map(({ dateStr, count }) => {
+            .map(({ dateStr, total }) => {
               const active = !searchQuery && dateStr === selectedDate ? "active" : "";
-              return `<span class="archive-tag ${active}" data-date="${dateStr}">${dateStr.slice(5)} (${count})</span>`;
+              return `<span class="archive-tag ${active}" data-date="${dateStr}">${dateStr.slice(5)} (${total})</span>`;
             })
             .join("");
         }
       }
 
-      // 渲染右侧情报卡片
-      function renderCards() {
-        const q = searchQuery.trim().toLowerCase();
-        const isGlobalFilter = q.length > 0;
+      function renderCardHtml(it, idx, q, isGlobal) {
+        renderedItemMap[it.id] = it;
+        const isAcc = it.section === "account";
+        const cardCls = isAcc ? "intel-card account-card" : "intel-card";
+        const idxCls = isAcc ? "idx-badge amber-idx" : "idx-badge";
+        const catCls = isAcc ? "cat-badge cat-account-tag" : `cat-badge cat-${it.category || "项目投资"}`;
+        const adviceCls = isAcc ? "card-advice amber-advice" : "card-advice";
+        const adviceLabel = isAcc ? "📌 管户跟踪要点：" : "💡 业务切入建议：";
 
-        let list = [];
-        if (isGlobalFilter) {
-          list = items.filter(it => {
-            if (selectedCategory !== "ALL" && it.category !== selectedCategory) return false;
-            const hay = `${it.title} ${it.summary} ${it.region} ${it.tag} ${it.source} ${it.advice} ${it.date}`.toLowerCase();
-            return hay.includes(q);
+        return `
+          <article class="${cardCls}">
+            <div class="card-top">
+              <div class="card-badges">
+                <span class="${idxCls}">${idx + 1}</span>
+                ${isAcc && it.account_group ? `<span class="group-badge">${highlightText(it.account_group, q)}</span>` : ""}
+                <span class="${escapeHtml(catCls)}">${highlightText(it.tag || it.category, q)}</span>
+                <span class="region-badge">📍 ${highlightText(it.region, q)}</span>
+                ${isGlobal ? `<span class="date-badge">📅 ${escapeHtml(it.date)}</span>` : ""}
+              </div>
+              <button class="btn-copy-one" data-id="${escapeHtml(it.id)}">复制本条</button>
+            </div>
+            <h2 class="card-title">
+              <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">
+                ${highlightText(it.title, q)}
+              </a>
+            </h2>
+            <div class="card-summary">${highlightText(it.summary, q)}</div>
+            <div class="card-source-bar">
+              <span class="source-label">📰 来源：${highlightText(it.source, q)}（${escapeHtml(it.pub_date)}）｜原文：</span>
+              <a class="source-link" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.url)}</a>
+            </div>
+            <div class="${adviceCls}">
+              <span class="advice-title">${adviceLabel}</span>${highlightText(it.advice, q)}
+            </div>
+          </article>
+        `;
+      }
+
+      function renderSections() {
+        renderedItemMap = {};
+        const q = searchQuery.trim();
+        const qLower = q.toLowerCase();
+        // 当处于特定集团筛选且无日期限制？如果是点击了酒钢/财金胶囊，用户往往也想在当前日期看，或者如果当天没有可提示跨日期；更贴心的是：搜词时跨全日期，没搜词但选了酒钢/财金集团胶囊时按当前选中日期过滤（若想看全部历史酒钢动态，一键点个切换或跨日期展示？）
+        // 更顺手的设计：当点了【🏢 酒钢集团全系】或【🏦 甘肃财金全系】胶囊时，直接跨所有历史日期倒序汇总该集团全系动态！点回【全部视图】或点击左侧日历某一天时看当天双板块！
+        const isGroupHistoryMode = !q && (activeFilter === "GRP_酒钢集团" || activeFilter === "GRP_甘肃财金集团");
+        const isGlobalSearch = q.length > 0 || isGroupHistoryMode;
+
+        let baseList = [];
+        if (isGlobalSearch) {
+          baseList = items.filter(it => {
+            if (!matchesFilter(it)) return false;
+            if (!qLower) return true;
+            const hay = `${it.title} ${it.summary} ${it.region} ${it.tag} ${it.account_group || ""} ${it.source} ${it.advice} ${it.date}`.toLowerCase();
+            return hay.includes(qLower);
           });
-          // 按日期倒序
-          list.sort((a, b) => b.date.localeCompare(a.date));
-          const catSuffix = selectedCategory === "ALL" ? "" : ` · ${selectedCategory}`;
-          viewTitle.textContent = `全局检索：“${searchQuery.trim()}”${catSuffix}`;
+          baseList.sort((a, b) => b.date.localeCompare(a.date));
+          if (isGroupHistoryMode) {
+            const grpName = activeFilter.replace("GRP_", "");
+            viewTitle.textContent = `${grpName}（本部及下属企业）历史动态全集`;
+          } else {
+            viewTitle.textContent = `全局检索：“${q}”`;
+          }
         } else {
-          const dayList = byDate[selectedDate] || [];
-          list = dayList.filter(it => selectedCategory === "ALL" || it.category === selectedCategory);
+          baseList = (byDate[selectedDate] || []).filter(matchesFilter);
           const [y, m, d] = selectedDate.split("-");
-          const catSuffix = selectedCategory === "ALL" ? "" : `（筛选：${selectedCategory}）`;
-          viewTitle.textContent = `${y}年${parseInt(m, 10)}月${parseInt(d, 10)}日 ${getWeekdayCN(selectedDate)}${catSuffix}`;
+          viewTitle.textContent = `${y}年${parseInt(m, 10)}月${parseInt(d, 10)}日 ${getWeekdayCN(selectedDate)}`;
         }
 
-        currentRenderedList = list;
-        viewCount.textContent = `${list.length} 条`;
-        copyAllBtn.style.display = list.length > 0 ? "inline-flex" : "none";
+        currentMarketList = baseList.filter(it => it.section !== "account");
+        currentAccountList = baseList.filter(it => it.section === "account");
+        viewCount.textContent = `共 ${baseList.length} 条`;
 
-        if (list.length === 0) {
-          if (isGlobalFilter) {
-            cardsContainer.innerHTML = `
-              <div class="empty-state">
-                <h3>未找到匹配“${escapeHtml(searchQuery)}”的历史情报</h3>
-                <p>请尝试更换关键词，或点击上方“全部类别”重置筛选条件。</p>
-              </div>
-            `;
-          } else {
-            cardsContainer.innerHTML = `
-              <div class="empty-state">
-                <h3>该日期（${escapeHtml(selectedDate)}）暂无归档情报</h3>
-                <p>可在左侧日历点击带有绿色条数角标的日期，或点击“跳至最新一期”查看。</p>
-              </div>
-            `;
-          }
+        const showMarketSection = activeFilter === "ALL" || activeFilter === "SEC_MARKET" || activeFilter === "CAT_重磅政策" || (q.length > 0 && currentMarketList.length > 0);
+        const showAccountSection = activeFilter === "ALL" || activeFilter.startsWith("GRP_") || (q.length > 0 && currentAccountList.length > 0);
+
+        let html = "";
+
+        if (!isGlobalSearch && (byDate[selectedDate] || []).length === 0) {
+          sectionsContainer.innerHTML = `
+            <div class="empty-state">
+              <h3>该日期（${escapeHtml(selectedDate)}）暂无归档记录</h3>
+              <p>可在左侧日历点击带有角标的日期，或点击“跳至最新一期”查看。</p>
+            </div>
+          `;
           return;
         }
 
-        cardsContainer.innerHTML = list
-          .map((it, idx) => {
-            const catClass = `cat-${it.category || "项目投资"}`;
-            return `
-              <article class="intel-card">
-                <div class="card-top">
-                  <div class="card-badges">
-                    <span class="idx-badge">${idx + 1}</span>
-                    <span class="cat-badge ${escapeHtml(catClass)}">${highlightText(it.tag || it.category, searchQuery.trim())}</span>
-                    <span class="region-badge">📍 ${highlightText(it.region, searchQuery.trim())}</span>
-                    ${isGlobalFilter ? `<span class="date-badge">📅 推送日：${escapeHtml(it.date)}</span>` : ""}
-                  </div>
-                  <button class="btn-copy-one" data-idx="${idx}">复制本条</button>
+        if (isGlobalSearch && baseList.length === 0) {
+          sectionsContainer.innerHTML = `
+            <div class="empty-state">
+              <h3>未找到匹配条件的历史情报</h3>
+              <p>请尝试更换搜索词，或点击上方“全部视图”恢复每日双板块模式。</p>
+            </div>
+          `;
+          return;
+        }
+
+        // 板块一：政企商机与政策精选
+        if (showMarketSection) {
+          html += `
+            <div class="section-block">
+              <div class="section-banner market-banner">
+                <div class="section-banner-title">
+                  <span>📤 板块一：甘肃/兰州政企商机与政策精选</span>
+                  <span class="section-sub">（赋能辖内经营机构 · ${currentMarketList.length} 条）</span>
                 </div>
-                <h2 class="card-title">
-                  <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">
-                    ${highlightText(it.title, searchQuery.trim())}
-                  </a>
-                </h2>
-                <div class="card-summary">${highlightText(it.summary, searchQuery.trim())}</div>
-                <div class="card-source-bar">
-                  <span class="source-label">📰 信息来源：${highlightText(it.source, searchQuery.trim())}（${escapeHtml(it.pub_date)}）｜原文直达：</span>
-                  <a class="source-link" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.url)}</a>
+                ${currentMarketList.length > 0 ? `<button class="btn-copy-sec" id="btn-copy-market">📋 一键复制商机板块（发经营机构）</button>` : ""}
+              </div>
+              ${currentMarketList.length > 0
+                ? currentMarketList.map((it, i) => renderCardHtml(it, i, q, isGlobalSearch)).join("")
+                : `<div class="empty-state"><p>当日该筛选条件下暂无政企商机条目。</p></div>`
+              }
+            </div>
+          `;
+        }
+
+        // 板块二：核心管户集团动态
+        if (showAccountSection) {
+          html += `
+            <div class="section-block">
+              <div class="section-banner account-banner">
+                <div class="section-banner-title">
+                  <span>🏦 板块二：核心管户集团全系动态</span>
+                  <span class="section-sub">（酒钢集团及28家子公司 · 甘肃财金集团全系 · ${currentAccountList.length} 条）</span>
                 </div>
-                <div class="card-advice">
-                  <span class="advice-title">💡 业务切入建议：</span>${highlightText(it.advice, searchQuery.trim())}
-                </div>
-              </article>
-            `;
-          })
-          .join("");
+                ${currentAccountList.length > 0 ? `<button class="btn-copy-sec amber-btn" id="btn-copy-account">📋 复制管户动态（自用备查）</button>` : ""}
+              </div>
+              ${currentAccountList.length > 0
+                ? currentAccountList.map((it, i) => renderCardHtml(it, i, q, isGlobalSearch)).join("")
+                : `<div class="empty-state"><p>今日已例行扫描酒钢集团（含下属28家一级子公司）与甘肃财金投资集团（含华龙证券/担保/基金等全系子公司），暂无新增公开重大事项。</p></div>`
+              }
+            </div>
+          `;
+        }
+
+        sectionsContainer.innerHTML = html;
       }
 
-      // 格式化复制文本（方便直接粘贴发微信/行内群）
       function formatItemText(it, idxPrefix) {
         const prefix = idxPrefix ? `${idxPrefix}. ` : "";
+        const grpPrefix = it.section === "account" && it.account_group ? `${it.account_group}｜` : "";
+        const noteLabel = it.section === "account" ? "管户跟踪要点" : "业务切入建议";
         return [
-          `${prefix}【${it.tag || it.category}｜${it.region}】${it.title}`,
+          `${prefix}【${grpPrefix}${it.tag || it.category}｜${it.region}】${it.title}`,
           `▪ 核心动态：${it.summary}`,
           `▪ 信息来源：${it.source}（${it.pub_date}）`,
           `▪ 原文链接：${it.url}`,
-          `▪ 业务切入建议：${it.advice}`
+          `▪ ${noteLabel}：${it.advice}`
         ].join("\n");
       }
 
@@ -1117,7 +1342,6 @@
             btnEl.textContent = defaultLabel;
           }, 1800);
         };
-
         if (navigator.clipboard && window.isSecureContext) {
           navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
         } else {
@@ -1142,49 +1366,47 @@
         document.body.removeChild(ta);
       }
 
-      // 事件绑定
+      // 事件监听
       calGrid.addEventListener("click", e => {
         const cell = e.target.closest(".cal-day[data-date]");
         if (!cell) return;
         selectedDate = cell.getAttribute("data-date");
-        if (searchQuery) {
-          searchQuery = "";
-          searchInput.value = "";
-          clearSearchBtn.style.display = "none";
+        searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.style.display = "none";
+        if (activeFilter.startsWith("GRP_")) {
+          activeFilter = "ALL";
+          document.querySelectorAll("#filter-pills .pill").forEach(p => p.classList.toggle("active", p.dataset.filter === "ALL"));
         }
         renderCalendar();
-        renderCards();
+        renderSections();
       });
 
       archiveTags.addEventListener("click", e => {
         const tag = e.target.closest(".archive-tag[data-date]");
         if (!tag) return;
         selectedDate = tag.getAttribute("data-date");
-        if (searchQuery) {
-          searchQuery = "";
-          searchInput.value = "";
-          clearSearchBtn.style.display = "none";
+        searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.style.display = "none";
+        if (activeFilter.startsWith("GRP_")) {
+          activeFilter = "ALL";
+          document.querySelectorAll("#filter-pills .pill").forEach(p => p.classList.toggle("active", p.dataset.filter === "ALL"));
         }
         renderCalendar();
-        renderCards();
+        renderSections();
       });
 
       document.getElementById("prev-month").addEventListener("click", () => {
         viewMonth--;
-        if (viewMonth < 1) {
-          viewMonth = 12;
-          viewYear--;
-        }
+        if (viewMonth < 1) { viewMonth = 12; viewYear--; }
         initSelectors();
         renderCalendar();
       });
 
       document.getElementById("next-month").addEventListener("click", () => {
         viewMonth++;
-        if (viewMonth > 12) {
-          viewMonth = 1;
-          viewYear++;
-        }
+        if (viewMonth > 12) { viewMonth = 1; viewYear++; }
         initSelectors();
         renderCalendar();
       });
@@ -1206,9 +1428,11 @@
         searchQuery = "";
         searchInput.value = "";
         clearSearchBtn.style.display = "none";
+        activeFilter = "ALL";
+        document.querySelectorAll("#filter-pills .pill").forEach(p => p.classList.toggle("active", p.dataset.filter === "ALL"));
         initSelectors();
         renderCalendar();
-        renderCards();
+        renderSections();
       });
 
       document.getElementById("btn-today").addEventListener("click", () => {
@@ -1218,16 +1442,18 @@
         searchQuery = "";
         searchInput.value = "";
         clearSearchBtn.style.display = "none";
+        activeFilter = "ALL";
+        document.querySelectorAll("#filter-pills .pill").forEach(p => p.classList.toggle("active", p.dataset.filter === "ALL"));
         initSelectors();
         renderCalendar();
-        renderCards();
+        renderSections();
       });
 
       searchInput.addEventListener("input", () => {
         searchQuery = searchInput.value;
         clearSearchBtn.style.display = searchQuery ? "inline-flex" : "none";
         renderCalendar();
-        renderCards();
+        renderSections();
       });
 
       clearSearchBtn.addEventListener("click", () => {
@@ -1235,40 +1461,44 @@
         searchInput.value = "";
         clearSearchBtn.style.display = "none";
         renderCalendar();
-        renderCards();
+        renderSections();
       });
 
-      document.getElementById("category-pills").addEventListener("click", e => {
-        const pill = e.target.closest(".pill[data-cat]");
+      document.getElementById("filter-pills").addEventListener("click", e => {
+        const pill = e.target.closest(".pill[data-filter]");
         if (!pill) return;
-        document.querySelectorAll("#category-pills .pill").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll("#filter-pills .pill").forEach(p => p.classList.remove("active"));
         pill.classList.add("active");
-        selectedCategory = pill.getAttribute("data-cat");
-        renderCards();
+        activeFilter = pill.getAttribute("data-filter");
+        renderCalendar();
+        renderSections();
       });
 
-      cardsContainer.addEventListener("click", e => {
-        const btn = e.target.closest(".btn-copy-one[data-idx]");
-        if (!btn) return;
-        const idx = parseInt(btn.getAttribute("data-idx"), 10);
-        const item = currentRenderedList[idx];
-        if (!item) return;
-        copyToClipboard(formatItemText(item, null), btn, "复制本条");
+      sectionsContainer.addEventListener("click", e => {
+        const oneBtn = e.target.closest(".btn-copy-one[data-id]");
+        if (oneBtn) {
+          const it = renderedItemMap[oneBtn.getAttribute("data-id")];
+          if (it) copyToClipboard(formatItemText(it, null), oneBtn, "复制本条");
+          return;
+        }
+        const marketBtn = e.target.closest("#btn-copy-market");
+        if (marketBtn && currentMarketList.length) {
+          const headerLine = `【甘肃/兰州政企商机与政策每日精选（${selectedDate}）】`;
+          const body = currentMarketList.map((it, i) => formatItemText(it, i + 1)).join("\n\n");
+          copyToClipboard(`${headerLine}\n\n${body}`, marketBtn, "📋 一键复制商机板块（发经营机构）");
+          return;
+        }
+        const accBtn = e.target.closest("#btn-copy-account");
+        if (accBtn && currentAccountList.length) {
+          const headerLine = `【核心管户集团动态跟踪：酒钢集团 & 甘肃财金集团（${selectedDate}）】`;
+          const body = currentAccountList.map((it, i) => formatItemText(it, i + 1)).join("\n\n");
+          copyToClipboard(`${headerLine}\n\n${body}`, accBtn, "📋 复制管户动态（自用备查）");
+        }
       });
 
-      copyAllBtn.addEventListener("click", () => {
-        if (!currentRenderedList.length) return;
-        const headerLine = searchQuery.trim()
-          ? `【甘肃/兰州政企商机与政策检索精选（共${currentRenderedList.length}条）】`
-          : `【甘肃/兰州政企商机与政策每日精选（${selectedDate}）】`;
-        const body = currentRenderedList.map((it, i) => formatItemText(it, i + 1)).join("\n\n");
-        copyToClipboard(`${headerLine}\n\n${body}`, copyAllBtn, "📋 一键复制当前列表（发经营机构）");
-      });
-
-      // 启动渲染
       initSelectors();
       renderCalendar();
-      renderCards();
+      renderSections();
     })();
   </script>
 </body>
