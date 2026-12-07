@@ -28,12 +28,19 @@
       padding: 0;
     }
 
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100%;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.6;
       min-height: 100vh;
+      -webkit-text-size-adjust: 100%;
     }
 
     /* 顶部导航横幅 */
@@ -60,7 +67,8 @@
       letter-spacing: 0.5px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px 10px;
     }
 
     .header-badge {
@@ -70,6 +78,8 @@
       border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 2px 10px;
       border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .header-subtitle {
@@ -215,24 +225,61 @@
       margin: 18px auto 48px;
       padding: 0 24px;
       display: grid;
-      grid-template-columns: 365px 1fr;
+      grid-template-columns: 365px minmax(0, 1fr);
       gap: 22px;
       align-items: start;
     }
 
     @media (max-width: 960px) {
       .main-container {
-        grid-template-columns: 1fr;
-        padding: 0 14px;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 12px;
+        margin-top: 12px;
+        gap: 14px;
       }
       .toolbar-wrap {
-        padding: 0 14px;
+        padding: 0 12px;
+        margin-top: 12px;
+      }
+      .toolbar {
+        padding: 12px 14px;
+      }
+      .search-box {
+        min-width: 0;
+        max-width: none;
+        width: 100%;
+        flex: 1 1 100%;
       }
       .header {
         padding: 18px 16px;
       }
+      .header-title-group h1 {
+        font-size: 19px;
+      }
+      .header-stats {
+        width: 100%;
+        justify-content: space-around;
+        padding: 10px 12px;
+      }
       .calendar-panel {
         position: static !important;
+        padding: 16px 14px;
+      }
+      .content-header {
+        padding: 14px 16px;
+      }
+      .content-date-title {
+        font-size: 16px;
+      }
+      .btn-copy-all {
+        width: 100%;
+        justify-content: center;
+      }
+      .intel-card {
+        padding: 16px 15px;
+      }
+      .card-title {
+        font-size: 16px;
       }
     }
 
@@ -662,21 +709,23 @@
       margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      word-break: break-all;
+      align-items: baseline;
+      gap: 4px 8px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .source-label {
       font-weight: 600;
       color: var(--text-secondary);
-      white-space: nowrap;
     }
 
     .source-link {
       color: #28614c;
       text-decoration: none;
       font-weight: 500;
+      overflow-wrap: anywhere;
+      word-break: break-all;
     }
 
     .source-link:hover {
@@ -818,7 +867,7 @@
 
   <script>
     /* __RADAR_DATA_START__ */
-    const RADAR_DB = {"meta": {"title": "甘肃/兰州政企商机与政策情报日历", "department": "中国民生银行兰州分行 · 战略客户部", "updated_at": "2026-12-07 14:05"}, "items": [{"id": "2026-12-07-01", "date": "2026-12-07", "category": "项目投资", "tag": "重大产业项目投产扩建", "region": "兰州新区", "title": "国科能源（兰州新区）30GWh 新能源电池项目（一期）量产下线，后续新建两条 PACK 产线", "summary": "12月6日上午，国科能源（兰州新区）有限公司新能源电池项目（一期）首批 588Ah 大容量及 100Ah 级储能电芯正式量产下线。该项目为兰州新区强链补链重点项目，按“三步走”分三期建设，整体规划产能达 30GWh（磷酸铁锂+钠离子/固态电池路线），后续还将新建两条 PACK 产线。项目依托兰州新区 5 公里半径内正极、负极、铜箔配套（新区锂电产业全年产值预计突破 240 亿元），在西北率先形成“正极—负极—集流体—电芯制造”完整闭环。", "source": "新华网甘肃频道 / 甘肃日报", "pub_date": "2026-12-07", "url": "http://www.gs.xinhuanet.com/20261207/cbfd9220596547808ea2b7497f1585d3/c.html", "advice": "项目刚由基建转入一期量产爬坡，且明确将新建两条 PACK 产线及推进后续分期建设，正处于营运流动资金贷款、新建产线设备融资需求释放期；同时其在园区内就近采购正负极、铜箔原材料，非常适合辖内机构围绕核心企业切入供应链金融（信融e/应收e）及银承结算。"}, {"id": "2026-12-07-02", "date": "2026-12-07", "category": "重磅政策", "tag": "省级重磅产业政策", "region": "全省及兰州", "title": "省政府办公厅印发《甘肃省大力推动新能源赋能重点产业行业发展实施方案》，“十五五”电网投资年均增 13.4%", "summary": "甘肃省政府办公厅近日正式印发实施方案（甘政办发〔2026〕85号），从 11 个方面部署绿电赋能产业升级：明确推动石油化工、有色冶金、钢铁、电解铝、装备制造等传统产业布局绿电就近消纳与电气化改造，加快省属国有企业绿色转型；提出“十五五”期间全省电网投资年均增长 13.4%（750千伏变电站增至 28 座以上、330千伏增至 100 座以上），到 2030 年全省新型储能装机达 2000 万千瓦、电力总外送能力达 8000 万千瓦。", "source": "中国甘肃网 / 甘肃日报", "pub_date": "2026-12-06", "url": "https://gansu.gscn.com.cn/system/2026/12/06/013592158.shtml", "advice": "政策直接点名省属国企绿色转型及石化、钢铁、有色电解铝电气化改造，既可联动战略客户部管户（如酒钢集团、东兴铝业自备绿电消纳与降碳技改），也可指导经营机构围绕省内电网配套工程、独立/共享储能电站投资主体，精准对接绿色信贷、转型金融及大规模设备更新贷款。"}, {"id": "2026-12-07-03", "date": "2026-12-07", "category": "央企并购", "tag": "央企并购整合", "region": "甘肃酒泉", "title": "央企华润电力启动并购酒泉 4.8GW 高效异质结光伏项目股权（总投资约 50 亿元）", "summary": "华润守正采购交易平台近日发布《华润电力并购广东欧昊酒泉异质结项目股权涉及的资产评估询比采购结果公告》（北京天健兴业资产评估中标）。标的为甘肃省重大招商引资项目——酒泉经开区广东欧昊 4.8GW 高效异质结电池及组件生产基地（总投资约 50 亿元，分两期建设，一期 1.2GW 已投产并通过节能验收），标志着能源央企华润电力正推进对该省列重大新能源装备项目的股权收购整合。", "source": "世纪新能源网 / 华润守正采购平台披露", "pub_date": "2026-12-02", "url": "https://www.ne21.com/news/show-235786.html", "advice": "前期民企投建的 50 亿级新能源制造基地由头部央企（华润电力）实施并购接盘，项目股东背景与主体信用将显著跃升。建议密切跟踪股权评估与交割进展，提前布局央企入主后的并购贷款、存量项目融资置换、二期续建固定资产贷款及项目公司结算账户切入。"}]};
+    const RADAR_DB = {"meta": {"title": "甘肃/兰州政企商机与政策情报日历", "department": "中国民生银行兰州分行 · 战略客户部", "updated_at": "2026-12-07 14:09"}, "items": [{"id": "2026-12-07-01", "date": "2026-12-07", "category": "项目投资", "tag": "重大产业项目投产扩建", "region": "兰州新区", "title": "国科能源（兰州新区）30GWh 新能源电池项目（一期）量产下线，后续新建两条 PACK 产线", "summary": "12月6日上午，国科能源（兰州新区）有限公司新能源电池项目（一期）首批 588Ah 大容量及 100Ah 级储能电芯正式量产下线。该项目为兰州新区强链补链重点项目，按“三步走”分三期建设，整体规划产能达 30GWh（磷酸铁锂+钠离子/固态电池路线），后续还将新建两条 PACK 产线。项目依托兰州新区 5 公里半径内正极、负极、铜箔配套（新区锂电产业全年产值预计突破 240 亿元），在西北率先形成“正极—负极—集流体—电芯制造”完整闭环。", "source": "新华网甘肃频道 / 甘肃日报", "pub_date": "2026-12-07", "url": "http://www.gs.xinhuanet.com/20261207/cbfd9220596547808ea2b7497f1585d3/c.html", "advice": "项目刚由基建转入一期量产爬坡，且明确将新建两条 PACK 产线及推进后续分期建设，正处于营运流动资金贷款、新建产线设备融资需求释放期；同时其在园区内就近采购正负极、铜箔原材料，非常适合辖内机构围绕核心企业切入供应链金融（信融e/应收e）及银承结算。"}, {"id": "2026-12-07-02", "date": "2026-12-07", "category": "重磅政策", "tag": "省级重磅产业政策", "region": "全省及兰州", "title": "省政府办公厅印发《甘肃省大力推动新能源赋能重点产业行业发展实施方案》，“十五五”电网投资年均增 13.4%", "summary": "甘肃省政府办公厅近日正式印发实施方案（甘政办发〔2026〕85号），从 11 个方面部署绿电赋能产业升级：明确推动石油化工、有色冶金、钢铁、电解铝、装备制造等传统产业布局绿电就近消纳与电气化改造，加快省属国有企业绿色转型；提出“十五五”期间全省电网投资年均增长 13.4%（750千伏变电站增至 28 座以上、330千伏增至 100 座以上），到 2030 年全省新型储能装机达 2000 万千瓦、电力总外送能力达 8000 万千瓦。", "source": "中国甘肃网 / 甘肃日报", "pub_date": "2026-12-06", "url": "https://gansu.gscn.com.cn/system/2026/12/06/013592158.shtml", "advice": "政策直接点名省属国企绿色转型及石化、钢铁、有色电解铝电气化改造，既可联动战略客户部管户（如酒钢集团、东兴铝业自备绿电消纳与降碳技改），也可指导经营机构围绕省内电网配套工程、独立/共享储能电站投资主体，精准对接绿色信贷、转型金融及大规模设备更新贷款。"}, {"id": "2026-12-07-03", "date": "2026-12-07", "category": "央企并购", "tag": "央企并购整合", "region": "甘肃酒泉", "title": "央企华润电力启动并购酒泉 4.8GW 高效异质结光伏项目股权（总投资约 50 亿元）", "summary": "华润守正采购交易平台近日发布《华润电力并购广东欧昊酒泉异质结项目股权涉及的资产评估询比采购结果公告》（北京天健兴业资产评估中标）。标的为甘肃省重大招商引资项目——酒泉经开区广东欧昊 4.8GW 高效异质结电池及组件生产基地（总投资约 50 亿元，分两期建设，一期 1.2GW 已投产并通过节能验收），标志着能源央企华润电力正推进对该省列重大新能源装备项目的股权收购整合。", "source": "世纪新能源网 / 华润守正采购平台披露", "pub_date": "2026-12-02", "url": "https://www.ne21.com/news/show-235786.html", "advice": "前期民企投建的 50 亿级新能源制造基地由头部央企（华润电力）实施并购接盘，项目股东背景与主体信用将显著跃升。建议密切跟踪股权评估与交割进展，提前布局央企入主后的并购贷款、存量项目融资置换、二期续建固定资产贷款及项目公司结算账户切入。"}]};
     /* __RADAR_DATA_END__ */
 
     (function () {
