@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>甘肃/兰州政企商机与政策情报日历｜民生银行兰州分行战略客户部</title>
+  <style>
+    :root {
+      --brand-navy: #26463b;
+      --brand-blue: #2f6b55;
+      --brand-teal: #3b7d63;
+      --brand-light: #eef5f0;
+      --bg-page: #f4f0e6;
+      --bg-card: #fcfaf4;
+      --text-main: #2d312e;
+      --text-secondary: #5a5f5a;
+      --text-muted: #8c9189;
+      --border-color: #e5dec9;
+      --shadow-sm: 0 2px 6px rgba(60, 52, 36, 0.05);
+      --shadow-md: 0 6px 18px rgba(60, 52, 36, 0.08);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* 顶部导航横幅 */
+    .header {
+      background: linear-gradient(135deg, #26463b 0%, #325c4d 55%, #416d5a 100%);
+      color: #fbf9f3;
+      padding: 22px 32px;
+      box-shadow: 0 2px 12px rgba(38, 70, 59, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .header-title-group h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-badge {
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .header-subtitle {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 4px;
+    }
+
+    .header-stats {
+      display: flex;
+      gap: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(6px);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* 检索过滤栏 */
+    .toolbar-wrap {
+      max-width: 1320px;
+      margin: 18px auto 0;
+      padding: 0 24px;
+    }
+
+    .toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 260px;
+      max-width: 460px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 34px 9px 36px;
+      border: 1px solid #d8d0bc;
+      background: #f8f5ec;
+      color: var(--text-main);
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .search-box input:focus {
+      background: #fffdf8;
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(47, 107, 85, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #e2e8f0;
+      color: #475569;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn:hover {
+      background: #cbd5e1;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border: 1px solid var(--border-color);
+      background: #f6f2e8;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill:hover {
+      border-color: #c2b9a3;
+      background: #efeadd;
+      color: var(--text-main);
+    }
+
+    .pill.active {
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #ffffff;
+    }
+
+    /* 主体双栏网格 */
+    .main-container {
+      max-width: 1320px;
+      margin: 18px auto 48px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 365px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .main-container {
+        grid-template-columns: 1fr;
+        padding: 0 14px;
+      }
+      .toolbar-wrap {
+        padding: 0 14px;
+      }
+      .header {
+        padding: 18px 16px;
+      }
+      .calendar-panel {
+        position: static !important;
+      }
+    }
+
+    /* 左侧日历面板 */
+    .calendar-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 18px;
+    }
+
+    .cal-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 6px;
+    }
+
+    .cal-selects {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .cal-select {
+      padding: 5px 8px;
+      border: 1px solid #d8d0bc;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #f8f5ec;
+      cursor: pointer;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border-color);
+      background: #f6f2e8;
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .nav-btn:hover {
+      background: #ebe5d5;
+    }
+
+    .quick-jump {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .jump-btn {
+      flex: 1;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid #cde0d3;
+      background: #eef5f0;
+      color: var(--brand-blue);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .jump-btn:hover {
+      background: #dfece3;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 6px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .cal-day {
+      min-height: 48px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 1px solid transparent;
+      position: relative;
+      transition: all 0.14s;
+      user-select: none;
+      padding: 4px 2px;
+    }
+
+    .cal-day.empty {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .cal-day:not(.empty):hover {
+      background: #f2ede0;
+      border-color: #d6ceb8;
+    }
+
+    .cal-day .day-num {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .cal-day.no-data .day-num {
+      color: #9b9e96;
+    }
+
+    .cal-day.has-data {
+      background: #eaf3ec;
+      border-color: #c2dcc9;
+    }
+
+    .cal-day.has-data .day-num {
+      font-weight: 700;
+      color: #235842;
+    }
+
+    .day-count {
+      font-size: 10px;
+      font-weight: 600;
+      color: #235842;
+      background: #d5eadb;
+      padding: 0 5px;
+      border-radius: 999px;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    .cal-day.is-today {
+      box-shadow: inset 0 0 0 1.5px var(--brand-blue);
+    }
+
+    .cal-day.selected {
+      background: var(--brand-navy) !important;
+      border-color: var(--brand-navy) !important;
+    }
+
+    .cal-day.selected .day-num {
+      color: #ffffff !important;
+    }
+
+    .cal-day.selected .day-count {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    /* 当月归档日期速览 */
+    .month-archive {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .month-archive-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .archive-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .archive-tag {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #f5f1e6;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .archive-tag:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+
+    .archive-tag.active {
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #ffffff;
+    }
+
+    /* 右侧情报卡片列表 */
+    .content-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .content-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .content-date-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand-navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .count-pill {
+      font-size: 12px;
+      font-weight: 600;
+      background: #e5f1e8;
+      color: #235842;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .btn-copy-all {
+      background: var(--brand-blue);
+      color: #fbf9f3;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-copy-all:hover {
+      background: #245442;
+    }
+
+    .btn-copy-all.copied {
+      background: var(--brand-teal);
+    }
+
+    /* 单张情报卡片 */
+    .intel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+
+    .intel-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .idx-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--brand-navy);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .cat-项目投资 {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .cat-新设主体 {
+      background: #f5f3ff;
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+    }
+
+    .cat-央企并购 {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .cat-重磅政策 {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .region-badge {
+      font-size: 12px;
+      font-weight: 500;
+      color: #545953;
+      background: #f3efe4;
+      border: 1px solid #e5dec9;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .date-badge {
+      font-size: 12px;
+      color: #6e736d;
+    }
+
+    .btn-copy-one {
+      border: 1px solid var(--border-color);
+      background: #f6f2e8;
+      color: var(--text-secondary);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-copy-one:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+      background: #eef5f0;
+    }
+
+    .btn-copy-one.copied {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #15803d;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .card-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card-title a:hover {
+      color: var(--brand-blue);
+      text-decoration: underline;
+    }
+
+    .card-summary {
+      font-size: 14.5px;
+      color: #3a3f3b;
+      line-height: 1.78;
+      margin-bottom: 14px;
+    }
+
+    .card-source-bar {
+      background: #f5f1e6;
+      border: 1px solid #e6dfd1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      word-break: break-all;
+    }
+
+    .source-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .source-link {
+      color: #28614c;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .source-link:hover {
+      text-decoration: underline;
+    }
+
+    .card-advice {
+      background: linear-gradient(to right, #ecf4ee, #f8f5ec);
+      border-left: 4px solid #3b7d63;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: #2b4238;
+      line-height: 1.68;
+    }
+
+    .advice-title {
+      font-weight: 700;
+      color: var(--brand-navy);
+      margin-right: 4px;
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-lg);
+      padding: 56px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .empty-state h3 {
+      font-size: 16px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    mark {
+      background-color: #fef08a;
+      color: #1e293b;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-title-group">
+        <h1>
+          甘肃/兰州政企商机与政策情报日历
+          <span class="header-badge">每日 17:00 更新</span>
+        </h1>
+        <div class="header-subtitle" id="meta-subtitle">中国民生银行兰州分行 · 战略客户部｜聚焦央国企及上市公司在甘设企、重大项目投资与产业政策</div>
+      </div>
+      <div class="header-stats">
+        <div class="stat-item">
+          <div class="stat-value" id="stat-days">0</div>
+          <div class="stat-label">已归档天数</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-items">0</div>
+          <div class="stat-label">累计精选线索</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-latest">--</div>
+          <div class="stat-label">最近更新日期</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar-wrap">
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="跨日期搜索关键词（如：兰州新区、子公司、储能、华润、酒钢...）" />
+        <button class="clear-btn" id="clear-search" title="清空搜索">✕</button>
+      </div>
+      <div class="filter-pills" id="category-pills">
+        <button class="pill active" data-cat="ALL">全部类别</button>
+        <button class="pill" data-cat="新设主体">新设主体</button>
+        <button class="pill" data-cat="项目投资">项目投资</button>
+        <button class="pill" data-cat="央企并购">央企并购</button>
+        <button class="pill" data-cat="重磅政策">重磅政策</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-container">
+    <!-- 左侧日历选择区 -->
+    <aside class="calendar-panel">
+      <div class="cal-controls">
+        <button class="nav-btn" id="prev-month" title="上个月">‹</button>
+        <div class="cal-selects">
+          <select id="year-select" class="cal-select"></select>
+          <select id="month-select" class="cal-select"></select>
+        </div>
+        <button class="nav-btn" id="next-month" title="下个月">›</button>
+      </div>
+
+      <div class="quick-jump">
+        <button class="jump-btn" id="btn-latest">跳至最新一期</button>
+        <button class="jump-btn" id="btn-today">回到今天</button>
+      </div>
+
+      <div class="cal-weekdays">
+        <div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+
+      <div class="month-archive">
+        <div class="month-archive-title">
+          <span>当月已归档日期</span>
+          <span id="month-count-tip"></span>
+        </div>
+        <div class="archive-tags" id="archive-tags"></div>
+      </div>
+    </aside>
+
+    <!-- 右侧详情卡片区 -->
+    <section class="content-panel">
+      <div class="content-header">
+        <div class="content-date-title">
+          <span id="view-title">加载中...</span>
+          <span class="count-pill" id="view-count">0 条</span>
+        </div>
+        <button class="btn-copy-all" id="btn-copy-all">📋 一键复制当前列表（发经营机构）</button>
+      </div>
+
+      <div id="cards-container"></div>
+    </section>
+  </main>
+
+  <script>
+    /* __RADAR_DATA_START__ */
+    const RADAR_DB = {"meta": {"title": "甘肃/兰州政企商机与政策情报日历", "department": "中国民生银行兰州分行 · 战略客户部", "updated_at": "2026-12-07 12:12"}, "items": [{"id": "2026-12-07-01", "date": "2026-12-07", "category": "项目投资", "tag": "重大产业项目投产扩建", "region": "兰州新区", "title": "国科能源（兰州新区）30GWh 新能源电池项目（一期）量产下线，后续新建两条 PACK 产线", "summary": "12月6日上午，国科能源（兰州新区）有限公司新能源电池项目（一期）首批 588Ah 大容量及 100Ah 级储能电芯正式量产下线。该项目为兰州新区强链补链重点项目，按“三步走”分三期建设，整体规划产能达 30GWh（磷酸铁锂+钠离子/固态电池路线），后续还将新建两条 PACK 产线。项目依托兰州新区 5 公里半径内正极、负极、铜箔配套（新区锂电产业全年产值预计突破 240 亿元），在西北率先形成“正极—负极—集流体—电芯制造”完整闭环。", "source": "新华网甘肃频道 / 甘肃日报", "pub_date": "2026-12-07", "url": "http://www.gs.xinhuanet.com/20261207/cbfd9220596547808ea2b7497f1585d3/c.html", "advice": "项目刚由基建转入一期量产爬坡，且明确将新建两条 PACK 产线及推进后续分期建设，正处于营运流动资金贷款、新建产线设备融资需求释放期；同时其在园区内就近采购正负极、铜箔原材料，非常适合辖内机构围绕核心企业切入供应链金融（信融e/应收e）及银承结算。"}, {"id": "2026-12-07-02", "date": "2026-12-07", "category": "重磅政策", "tag": "省级重磅产业政策", "region": "全省及兰州", "title": "省政府办公厅印发《甘肃省大力推动新能源赋能重点产业行业发展实施方案》，“十五五”电网投资年均增 13.4%", "summary": "甘肃省政府办公厅近日正式印发实施方案（甘政办发〔2026〕85号），从 11 个方面部署绿电赋能产业升级：明确推动石油化工、有色冶金、钢铁、电解铝、装备制造等传统产业布局绿电就近消纳与电气化改造，加快省属国有企业绿色转型；提出“十五五”期间全省电网投资年均增长 13.4%（750千伏变电站增至 28 座以上、330千伏增至 100 座以上），到 2030 年全省新型储能装机达 2000 万千瓦、电力总外送能力达 8000 万千瓦。", "source": "中国甘肃网 / 甘肃日报", "pub_date": "2026-12-06", "url": "https://gansu.gscn.com.cn/system/2026/12/06/013592158.shtml", "advice": "政策直接点名省属国企绿色转型及石化、钢铁、有色电解铝电气化改造，既可联动战略客户部管户（如酒钢集团、东兴铝业自备绿电消纳与降碳技改），也可指导经营机构围绕省内电网配套工程、独立/共享储能电站投资主体，精准对接绿色信贷、转型金融及大规模设备更新贷款。"}, {"id": "2026-12-07-03", "date": "2026-12-07", "category": "央企并购", "tag": "央企并购整合", "region": "甘肃酒泉", "title": "央企华润电力启动并购酒泉 4.8GW 高效异质结光伏项目股权（总投资约 50 亿元）", "summary": "华润守正采购交易平台近日发布《华润电力并购广东欧昊酒泉异质结项目股权涉及的资产评估询比采购结果公告》（北京天健兴业资产评估中标）。标的为甘肃省重大招商引资项目——酒泉经开区广东欧昊 4.8GW 高效异质结电池及组件生产基地（总投资约 50 亿元，分两期建设，一期 1.2GW 已投产并通过节能验收），标志着能源央企华润电力正推进对该省列重大新能源装备项目的股权收购整合。", "source": "世纪新能源网 / 华润守正采购平台披露", "pub_date": "2026-12-02", "url": "https://www.ne21.com/news/show-235786.html", "advice": "前期民企投建的 50 亿级新能源制造基地由头部央企（华润电力）实施并购接盘，项目股东背景与主体信用将显著跃升。建议密切跟踪股权评估与交割进展，提前布局央企入主后的并购贷款、存量项目融资置换、二期续建固定资产贷款及项目公司结算账户切入。"}]};
+    /* __RADAR_DATA_END__ */
+
+    (function () {
+      const items = Array.isArray(RADAR_DB.items) ? RADAR_DB.items : [];
+      const byDate = {};
+      items.forEach(item => {
+        if (!byDate[item.date]) byDate[item.date] = [];
+        byDate[item.date].push(item);
+      });
+
+      const allDates = Object.keys(byDate).sort();
+      const latestDate = allDates.length > 0 ? allDates[allDates.length - 1] : formatDate(new Date());
+      const todayStr = formatDate(new Date());
+
+      // 状态
+      let selectedDate = byDate[todayStr] ? todayStr : latestDate;
+      let viewYear = parseInt(selectedDate.slice(0, 4), 10);
+      let viewMonth = parseInt(selectedDate.slice(5, 7), 10); // 1-12
+      let searchQuery = "";
+      let selectedCategory = "ALL";
+      let currentRenderedList = [];
+
+      // DOM
+      const statDaysEl = document.getElementById("stat-days");
+      const statItemsEl = document.getElementById("stat-items");
+      const statLatestEl = document.getElementById("stat-latest");
+      const yearSelect = document.getElementById("year-select");
+      const monthSelect = document.getElementById("month-select");
+      const calGrid = document.getElementById("cal-grid");
+      const archiveTags = document.getElementById("archive-tags");
+      const monthCountTip = document.getElementById("month-count-tip");
+      const viewTitle = document.getElementById("view-title");
+      const viewCount = document.getElementById("view-count");
+      const cardsContainer = document.getElementById("cards-container");
+      const searchInput = document.getElementById("search-input");
+      const clearSearchBtn = document.getElementById("clear-search");
+      const copyAllBtn = document.getElementById("btn-copy-all");
+
+      // 顶部统计
+      statDaysEl.textContent = allDates.length;
+      statItemsEl.textContent = items.length;
+      statLatestEl.textContent = allDates.length > 0 ? latestDate.slice(5) : "--";
+
+      function formatDate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function getWeekdayCN(dateStr) {
+        const parts = dateStr.split("-").map(Number);
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        const names = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+        return names[d.getDay()];
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function highlightText(text, query) {
+        const safe = escapeHtml(text);
+        if (!query) return safe;
+        const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return safe.replace(new RegExp(`(${escapedQ})`, "gi"), "<mark>$1</mark>");
+      }
+
+      // 初始化年月下拉框
+      function initSelectors() {
+        const years = new Set([new Date().getFullYear(), 2026, 2027]);
+        allDates.forEach(dt => years.add(parseInt(dt.slice(0, 4), 10)));
+        const sortedYears = Array.from(years).sort((a, b) => a - b);
+
+        yearSelect.innerHTML = sortedYears
+          .map(y => `<option value="${y}">${y}年</option>`)
+          .join("");
+        monthSelect.innerHTML = Array.from({ length: 12 }, (_, i) => i + 1)
+          .map(m => `<option value="${m}">${m}月</option>`)
+          .join("");
+
+        yearSelect.value = String(viewYear);
+        monthSelect.value = String(viewMonth);
+      }
+
+      // 渲染左侧月历
+      function renderCalendar() {
+        yearSelect.value = String(viewYear);
+        monthSelect.value = String(viewMonth);
+
+        const firstDay = new Date(viewYear, viewMonth - 1, 1);
+        const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
+        // 周一为第一列: JS getDay() 周日=0 -> 转为6, 周一=1 -> 0
+        const startOffset = (firstDay.getDay() + 6) % 7;
+
+        let html = "";
+        for (let i = 0; i < startOffset; i++) {
+          html += `<div class="cal-day empty"></div>`;
+        }
+
+        const monthPrefix = `${viewYear}-${String(viewMonth).padStart(2, "0")}`;
+        const monthDates = [];
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateStr = `${monthPrefix}-${String(d).padStart(2, "0")}`;
+          const dayItems = byDate[dateStr] || [];
+          const count = dayItems.length;
+          if (count > 0) monthDates.push({ dateStr, count });
+
+          const classes = ["cal-day"];
+          classes.push(count > 0 ? "has-data" : "no-data");
+          if (dateStr === todayStr) classes.push("is-today");
+          if (!searchQuery && selectedCategory === "ALL" && dateStr === selectedDate) {
+            classes.push("selected");
+          } else if (!searchQuery && dateStr === selectedDate) {
+            classes.push("selected");
+          }
+
+          html += `
+            <div class="${classes.join(" ")}" data-date="${dateStr}" title="${dateStr}${count ? `（${count}条情报）` : "（暂无记录）"}">
+              <span class="day-num">${d}</span>
+              ${count > 0 ? `<span class="day-count">${count}条</span>` : ""}
+            </div>
+          `;
+        }
+
+        calGrid.innerHTML = html;
+
+        // 当月归档速览标签
+        monthCountTip.textContent = monthDates.length > 0 ? `共 ${monthDates.length} 天` : "本月暂无";
+        if (monthDates.length === 0) {
+          archiveTags.innerHTML = `<span style="font-size:12px;color:#94a3b8;">切换其他月份查看历史记录</span>`;
+        } else {
+          archiveTags.innerHTML = monthDates
+            .slice()
+            .reverse()
+            .map(({ dateStr, count }) => {
+              const active = !searchQuery && dateStr === selectedDate ? "active" : "";
+              return `<span class="archive-tag ${active}" data-date="${dateStr}">${dateStr.slice(5)} (${count})</span>`;
+            })
+            .join("");
+        }
+      }
+
+      // 渲染右侧情报卡片
+      function renderCards() {
+        const q = searchQuery.trim().toLowerCase();
+        const isGlobalFilter = q.length > 0;
+
+        let list = [];
+        if (isGlobalFilter) {
+          list = items.filter(it => {
+            if (selectedCategory !== "ALL" && it.category !== selectedCategory) return false;
+            const hay = `${it.title} ${it.summary} ${it.region} ${it.tag} ${it.source} ${it.advice} ${it.date}`.toLowerCase();
+            return hay.includes(q);
+          });
+          // 按日期倒序
+          list.sort((a, b) => b.date.localeCompare(a.date));
+          const catSuffix = selectedCategory === "ALL" ? "" : ` · ${selectedCategory}`;
+          viewTitle.textContent = `全局检索：“${searchQuery.trim()}”${catSuffix}`;
+        } else {
+          const dayList = byDate[selectedDate] || [];
+          list = dayList.filter(it => selectedCategory === "ALL" || it.category === selectedCategory);
+          const [y, m, d] = selectedDate.split("-");
+          const catSuffix = selectedCategory === "ALL" ? "" : `（筛选：${selectedCategory}）`;
+          viewTitle.textContent = `${y}年${parseInt(m, 10)}月${parseInt(d, 10)}日 ${getWeekdayCN(selectedDate)}${catSuffix}`;
+        }
+
+        currentRenderedList = list;
+        viewCount.textContent = `${list.length} 条`;
+        copyAllBtn.style.display = list.length > 0 ? "inline-flex" : "none";
+
+        if (list.length === 0) {
+          if (isGlobalFilter) {
+            cardsContainer.innerHTML = `
+              <div class="empty-state">
+                <h3>未找到匹配“${escapeHtml(searchQuery)}”的历史情报</h3>
+                <p>请尝试更换关键词，或点击上方“全部类别”重置筛选条件。</p>
+              </div>
+            `;
+          } else {
+            cardsContainer.innerHTML = `
+              <div class="empty-state">
+                <h3>该日期（${escapeHtml(selectedDate)}）暂无归档情报</h3>
+                <p>可在左侧日历点击带有绿色条数角标的日期，或点击“跳至最新一期”查看。</p>
+              </div>
+            `;
+          }
+          return;
+        }
+
+        cardsContainer.innerHTML = list
+          .map((it, idx) => {
+            const catClass = `cat-${it.category || "项目投资"}`;
+            return `
+              <article class="intel-card">
+                <div class="card-top">
+                  <div class="card-badges">
+                    <span class="idx-badge">${idx + 1}</span>
+                    <span class="cat-badge ${escapeHtml(catClass)}">${highlightText(it.tag || it.category, searchQuery.trim())}</span>
+                    <span class="region-badge">📍 ${highlightText(it.region, searchQuery.trim())}</span>
+                    ${isGlobalFilter ? `<span class="date-badge">📅 推送日：${escapeHtml(it.date)}</span>` : ""}
+                  </div>
+                  <button class="btn-copy-one" data-idx="${idx}">复制本条</button>
+                </div>
+                <h2 class="card-title">
+                  <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">
+                    ${highlightText(it.title, searchQuery.trim())}
+                  </a>
+                </h2>
+                <div class="card-summary">${highlightText(it.summary, searchQuery.trim())}</div>
+                <div class="card-source-bar">
+                  <span class="source-label">📰 信息来源：${highlightText(it.source, searchQuery.trim())}（${escapeHtml(it.pub_date)}）｜原文直达：</span>
+                  <a class="source-link" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.url)}</a>
+                </div>
+                <div class="card-advice">
+                  <span class="advice-title">💡 业务切入建议：</span>${highlightText(it.advice, searchQuery.trim())}
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      // 格式化复制文本（方便直接粘贴发微信/行内群）
+      function formatItemText(it, idxPrefix) {
+        const prefix = idxPrefix ? `${idxPrefix}. ` : "";
+        return [
+          `${prefix}【${it.tag || it.category}｜${it.region}】${it.title}`,
+          `▪ 核心动态：${it.summary}`,
+          `▪ 信息来源：${it.source}（${it.pub_date}）`,
+          `▪ 原文链接：${it.url}`,
+          `▪ 业务切入建议：${it.advice}`
+        ].join("\n");
+      }
+
+      function copyToClipboard(text, btnEl, defaultLabel) {
+        const onSuccess = () => {
+          btnEl.classList.add("copied");
+          btnEl.textContent = "✓ 已复制";
+          setTimeout(() => {
+            btnEl.classList.remove("copied");
+            btnEl.textContent = defaultLabel;
+          }, 1800);
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+        } else {
+          fallbackCopy(text, onSuccess);
+        }
+      }
+
+      function fallbackCopy(text, callback) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          callback();
+        } catch (err) {
+          alert("复制失败，请手动选中复制");
+        }
+        document.body.removeChild(ta);
+      }
+
+      // 事件绑定
+      calGrid.addEventListener("click", e => {
+        const cell = e.target.closest(".cal-day[data-date]");
+        if (!cell) return;
+        selectedDate = cell.getAttribute("data-date");
+        if (searchQuery) {
+          searchQuery = "";
+          searchInput.value = "";
+          clearSearchBtn.style.display = "none";
+        }
+        renderCalendar();
+        renderCards();
+      });
+
+      archiveTags.addEventListener("click", e => {
+        const tag = e.target.closest(".archive-tag[data-date]");
+        if (!tag) return;
+        selectedDate = tag.getAttribute("data-date");
+        if (searchQuery) {
+          searchQuery = "";
+          searchInput.value = "";
+          clearSearchBtn.style.display = "none";
+        }
+        renderCalendar();
+        renderCards();
+      });
+
+      document.getElementById("prev-month").addEventListener("click", () => {
+        viewMonth--;
+        if (viewMonth < 1) {
+          viewMonth = 12;
+          viewYear--;
+        }
+        initSelectors();
+        renderCalendar();
+      });
+
+      document.getElementById("next-month").addEventListener("click", () => {
+        viewMonth++;
+        if (viewMonth > 12) {
+          viewMonth = 1;
+          viewYear++;
+        }
+        initSelectors();
+        renderCalendar();
+      });
+
+      yearSelect.addEventListener("change", () => {
+        viewYear = parseInt(yearSelect.value, 10);
+        renderCalendar();
+      });
+
+      monthSelect.addEventListener("change", () => {
+        viewMonth = parseInt(monthSelect.value, 10);
+        renderCalendar();
+      });
+
+      document.getElementById("btn-latest").addEventListener("click", () => {
+        selectedDate = latestDate;
+        viewYear = parseInt(selectedDate.slice(0, 4), 10);
+        viewMonth = parseInt(selectedDate.slice(5, 7), 10);
+        searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.style.display = "none";
+        initSelectors();
+        renderCalendar();
+        renderCards();
+      });
+
+      document.getElementById("btn-today").addEventListener("click", () => {
+        selectedDate = todayStr;
+        viewYear = parseInt(todayStr.slice(0, 4), 10);
+        viewMonth = parseInt(todayStr.slice(5, 7), 10);
+        searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.style.display = "none";
+        initSelectors();
+        renderCalendar();
+        renderCards();
+      });
+
+      searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value;
+        clearSearchBtn.style.display = searchQuery ? "inline-flex" : "none";
+        renderCalendar();
+        renderCards();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.style.display = "none";
+        renderCalendar();
+        renderCards();
+      });
+
+      document.getElementById("category-pills").addEventListener("click", e => {
+        const pill = e.target.closest(".pill[data-cat]");
+        if (!pill) return;
+        document.querySelectorAll("#category-pills .pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        selectedCategory = pill.getAttribute("data-cat");
+        renderCards();
+      });
+
+      cardsContainer.addEventListener("click", e => {
+        const btn = e.target.closest(".btn-copy-one[data-idx]");
+        if (!btn) return;
+        const idx = parseInt(btn.getAttribute("data-idx"), 10);
+        const item = currentRenderedList[idx];
+        if (!item) return;
+        copyToClipboard(formatItemText(item, null), btn, "复制本条");
+      });
+
+      copyAllBtn.addEventListener("click", () => {
+        if (!currentRenderedList.length) return;
+        const headerLine = searchQuery.trim()
+          ? `【甘肃/兰州政企商机与政策检索精选（共${currentRenderedList.length}条）】`
+          : `【甘肃/兰州政企商机与政策每日精选（${selectedDate}）】`;
+        const body = currentRenderedList.map((it, i) => formatItemText(it, i + 1)).join("\n\n");
+        copyToClipboard(`${headerLine}\n\n${body}`, copyAllBtn, "📋 一键复制当前列表（发经营机构）");
+      });
+
+      // 启动渲染
+      initSelectors();
+      renderCalendar();
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
